@@ -1,0 +1,14 @@
+Altafjord Dartklubb – installasjon
+Krever PHP 8.1+, HTTPS og et webhotell med støtte for PHP-miljøvariabler.
+En voksen/klubbansvarlig eller webhotellets support kan hjelpe med oppsettet.
+1. Last opp index.php, site.php, defaults.json, labels.json og logo.webp til nettstedets dokumentrot.
+2. Opprett en privat, skrivbar mappe UTENFOR dokumentroten, med tilgang bare for PHP-brukeren.
+3. Sett miljøvariabelen ALTAFJORD_DATA_DIR til den absolutte stien til mappen.
+4. Lag en passordhash med PHP password_hash (PASSWORD_DEFAULT) for et sterkt, unikt passord. Sett ALTAFJORD_PASSWORD_HASH til hashen i webhotellets private miljøkonfigurasjon. Ikke legg passord eller hash i offentlig HTML. Be webhotellet konfigurere begrensning av innloggingsforsøk.
+5. Aktiver HTTPS. Åpne nettstedet, klikk Administrasjon i bunnen og logg inn. Endre tekst, lagre, og sjekk offentlig side i en annen nettleser.
+6. Ta regelmessig sikkerhetskopi av privat content.json. Bruk samme domene ved senere endringer.
+Denne versjonen har én administrator og tekstredigering, logoopplasting, men ikke medlemsregister eller separate nyhetsartikler. Nyheter og resultater kan redigeres som tekst. Ikke legg inn private medlemsopplysninger i offentlige tekstfelt.
+
+Versjon 3: Klubbinnstillinger lar deg endre navn, kortnavn, tittel, slagord, to farger, logo og sosiale lenker. Ved oppgradering behold privat content.json og logo-filer. Eldre tekster med klubbnavn må oppdateres manuelt eller bruke {klubbnavn}. Ta sikkerhetskopi av hele privat mappe. Domenebytte gjøres hos webhotellet.
+
+V4: Alle vanlige tekster, menyetiketter, knapper, seksjonsvisning og flere farger kan redigeres. Ved oppgradering behold privat datamappe og passordoppsett; ta sikkerhetskopi først. Domene, serveroppsett og passordhash endres fortsatt hos webhotellet. Nyheter og resultater er tekstfelt, ikke separate databaser.
